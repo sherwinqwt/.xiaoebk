@@ -1,0 +1,56 @@
+/* Hide default cursor completely */
+html, body, * {
+  cursor: none !important;
+}
+
+/* Custom cursor styling */
+.cursor {
+  position: fixed;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #ff06ff;
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 999999;
+  box-shadow: 
+    0 0 10px #ff06ff,
+    0 0 25px #ff06ff80,
+    0 0 40px rgba(255, 6, 255, 0.4);
+  background: rgba(243, 242, 243, 0.12);
+  mix-blend-mode: difference;
+  transition: 
+    width 0.18s ease-out,
+    height 0.18s ease-out,
+    transform 0.12s ease-out;
+  will-change: transform, width, height;
+  opacity: 0;
+  animation: cursorFadeIn 0.5s 0.3s forwards;
+}
+
+@keyframes cursorFadeIn {
+  to { opacity: 1; }
+}
+
+/* Grow on hover over links/social icons */
+a:hover ~ .cursor,
+.social-icon:hover ~ .cursor {
+  width: 42px;
+  height: 42px;
+  background: rgba(255, 6, 255, 0.3);
+  border-color: #ff40ff;
+  box-shadow: 
+    0 0 15px #ff40ff,
+    0 0 35px #ff40ff80,
+    0 0 60px rgba(255, 64, 255, 0.5);
+}
+
+/* Fix avatar layout shift (add these to your existing .avatar rule) */
+.avatar {
+  width: 140px;
+  height: 140px;
+  min-width: 140px;          /* ← prevents jump */
+  min-height: 140px;         /* ← prevents jump */
+  background: #222;          /* dark placeholder while loading */
+  /* keep your other avatar styles */
+}

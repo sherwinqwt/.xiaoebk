@@ -1,0 +1,14 @@
+h1 {
+  color: #ffffff;
+  text-shadow: 0 0 10px #ff00ff, 0 0 20px #ffffff;
+  transition: text-shadow 0.6s ease, transform 0.4s ease;
+}
+
+h1:hover {
+  text-shadow:
+    0 0 20px #ff00ff,
+    0 0 40px #ff00ff,
+    0 0 60px #ffffff,
+    0 0 80px #ffffff;
+  transform: scale(1.05);
+}
